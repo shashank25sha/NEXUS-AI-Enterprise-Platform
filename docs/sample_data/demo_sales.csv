@@ -1,0 +1,11 @@
+order_id,order_date,region,product,category,units,unit_price,revenue,status
+ORD-1001,2026-01-03,North,Wireless Mouse,Accessories,12,799,9588,Delivered
+ORD-1002,2026-01-04,West,Mechanical Keyboard,Accessories,8,2499,19992,Delivered
+ORD-1003,2026-01-05,South,27-inch Monitor,Displays,4,15999,63996,Processing
+ORD-1004,2026-01-06,East,USB-C Dock,Accessories,6,5499,32994,Delivered
+ORD-1005,2026-01-07,North,Ergonomic Chair,Furniture,3,12499,37497,Returned
+ORD-1006,2026-01-08,West,Laptop Stand,Accessories,15,1299,19485,Delivered
+ORD-1007,2026-01-09,South,27-inch Monitor,Displays,5,15999,79995,Delivered
+ORD-1008,2026-01-10,East,Webcam,Accessories,9,3299,29691,Processing
+ORD-1009,2026-01-11,North,Ergonomic Chair,Furniture,2,12499,24998,Delivered
+ORD-1010,2026-01-12,West,USB-C Dock,Accessories,7,5499,38493,Delivered
