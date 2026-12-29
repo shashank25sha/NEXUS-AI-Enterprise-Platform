@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use or reference NEXUS, please cite the project repository."
+title: "NEXUS — Enterprise AI Platform"
+type: software
+authors:
+  - name: "NEXUS Project Owner"
+repository-code: "https://github.com/shashank25sha/NEXUS-AI-Enterprise-Platform"
+url: "https://github.com/shashank25sha/NEXUS-AI-Enterprise-Platform"
+abstract: "An evolving multi-industry enterprise AI platform for knowledge management, document intelligence, structured data, AI assistance, and workflow foundations."
+keywords:
+  - enterprise AI
+  - document intelligence
+  - knowledge management
+  - multi-tenant platform
+  - FastAPI
+  - React
