@@ -1,4 +1,4 @@
-def register(client, email="owner@example.test", org="Test Workspace"):
+﻿def register(client, email="owner@example.com", org="Test Workspace"):
     return client.post("/api/v1/auth/register", json={
         "organization_name": org,
         "full_name": "Test Owner",
@@ -19,7 +19,7 @@ def test_register_and_me(client):
     token = response.json()["access_token"]
     me = client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {token}"})
     assert me.status_code == 200
-    assert me.json()["email"] == "owner@example.test"
+    assert me.json()["email"] == "owner@example.com"
 
 def test_tenant_workspace_access(client):
     response = register(client)
@@ -37,7 +37,7 @@ def test_tenant_workspace_access(client):
 def test_login(client):
     register(client)
     response = client.post("/api/v1/auth/login", json={
-        "email": "owner@example.test", "password": "Strong-test-password-123"
+        "email": "owner@example.com", "password": "Strong-test-password-123"
     })
     assert response.status_code == 200
     assert response.json()["token_type"] == "bearer"
@@ -49,14 +49,14 @@ def test_duplicate_email_rejected(client):
 
 
 def test_member_add_role_change_and_remove_are_tenant_scoped(client):
-    owner = register(client, email="owner2@example.test", org="Tenant Alpha")
+    owner = register(client, email="owner2@example.com", org="Tenant Alpha")
     owner_token = owner.json()["access_token"]
     owner_headers = {"Authorization": f"Bearer {owner_token}"}
     org_id = client.get("/api/v1/organizations", headers=owner_headers).json()[0]["id"]
     scoped = {**owner_headers, "X-Organization-ID": org_id}
 
-    invited = register(client, email="member2@example.test", org="Tenant Beta")
-    added = client.post("/api/v1/workspace/members", headers=scoped, json={"email": "member2@example.test", "role": "Analyst"})
+    invited = register(client, email="member2@example.com", org="Tenant Beta")
+    added = client.post("/api/v1/workspace/members", headers=scoped, json={"email": "member2@example.com", "role": "Analyst"})
     assert added.status_code == 201
     target_id = added.json()["user_id"]
 
@@ -65,7 +65,7 @@ def test_member_add_role_change_and_remove_are_tenant_scoped(client):
     assert changed.json()["role"] == "Viewer"
 
     members = client.get("/api/v1/workspace/members", headers=scoped).json()["items"]
-    assert {m["email"] for m in members} == {"owner2@example.test", "member2@example.test"}
+    assert {m["email"] for m in members} == {"owner2@example.com", "member2@example.com"}
 
     removed = client.delete(f"/api/v1/workspace/members/{target_id}", headers=scoped)
     assert removed.status_code == 204
@@ -73,7 +73,7 @@ def test_member_add_role_change_and_remove_are_tenant_scoped(client):
 
 
 def test_owner_cannot_be_demoted_or_removed(client):
-    owner = register(client, email="owner3@example.test", org="Tenant Gamma")
+    owner = register(client, email="owner3@example.com", org="Tenant Gamma")
     token = owner.json()["access_token"]
     headers = {"Authorization": f"Bearer {token}"}
     org_id = client.get("/api/v1/organizations", headers=headers).json()[0]["id"]
@@ -85,7 +85,7 @@ def test_owner_cannot_be_demoted_or_removed(client):
     assert remove.status_code == 403
 
 def test_workspace_security_summary_and_audit_pagination(client):
-    owner = register(client, email="owner4@example.test", org="Tenant Delta")
+    owner = register(client, email="owner4@example.com", org="Tenant Delta")
     token = owner.json()["access_token"]
     headers = {"Authorization": f"Bearer {token}"}
     org_id = client.get("/api/v1/organizations", headers=headers).json()[0]["id"]
@@ -96,3 +96,4 @@ def test_workspace_security_summary_and_audit_pagination(client):
     audit = client.get("/api/v1/workspace/audit?limit=1&offset=0", headers=scoped)
     assert audit.status_code == 200
     assert audit.json()["pagination"]["total"] >= 1
+

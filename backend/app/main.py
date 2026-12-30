@@ -39,6 +39,8 @@ app.include_router(control_plane_router, prefix="/api/v1")
 
 @app.on_event("startup")
 def startup_seed_demo():
+    if os.getenv("NEXUS_SKIP_STARTUP_SEED") == "1":
+        return
     db = SessionLocal()
     try:
         seed_demo(db)
