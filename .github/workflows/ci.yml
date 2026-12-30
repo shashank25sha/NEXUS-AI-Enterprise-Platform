@@ -23,8 +23,9 @@ jobs:
           pip install -r requirements.txt
       - name: Run backend tests
         working-directory: backend
+        env:
+          NEXUS_SKIP_STARTUP_SEED: "1"
         run: pytest
-
   frontend-build:
     runs-on: ubuntu-latest
     steps:
